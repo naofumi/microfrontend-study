@@ -41,15 +41,22 @@ If the methodology does not achieve these benefits, then it is not a micro front
 This project follows the "run-time integration with JavaScript" approach and consists of three micro frontends.
 
 1. "react-root" is where everything comes together. This is the page that the user will see and is called the **container application** in the above article. This page pulls in the frontends from the two other parts.
-2. "react side" is a micro frontend written in React.
-3. "hotwire side" is a micro frontend written in Hotwire.
+2. "react-site" is a micro frontend written in React.
+3. "hotwire-side" is a micro frontend written in Hotwire.
+4. "marketing" is a micro frontend used to display marketing content.
 
 ## How to get it running
 
 1. CD into the "root-react" project. Build it with `npm run build`. Then start the server with `npm run preview`. Leave this running.
 2. CD into the "react-site" project. Build it with `npm run build`. Then start the server with `npm run preview`. Leave this running. Alternatively, if you are only running the "react-site" project during development, then you can run `npm run dev` and view this micro frontend in isolation. 
-3. CD into the "hotwire-side" project. Build it with `npm run build`. Then start the server with `npm run preview`. Leave this running. Alternatively, if you are only running the "hotwire-side" project during development, then you can run `npm run dev` and view this micro frontend in isolation.
-4. Access the "react-root" project. This should pull in files from the "react-side", "hotwire-side" and display the page. 
+3.CD into the "marketing" project.
+   Build it with `npm run build`.
+   Then start the server with `npm run preview`.
+   Leave this running.
+   Alternatively, if you are only running the "marketing" project during development,
+   then you can run `npm run dev` and view this micro frontend in isolation.
+4. CD into the "hotwire-side" project. Build it with `npm run build`. Then start the server with `npm run preview`. Leave this running. Alternatively, if you are only running the "hotwire-side" project during development, then you can run `npm run dev` and view this micro frontend in isolation.
+5. Access the "react-root" project. This should pull in files from the "react-side", "hotwire-side" and display the page. 
 
 Notes: 
 For integration testing where you load in the "react-side" and "hotwire-side" into the "react-root"

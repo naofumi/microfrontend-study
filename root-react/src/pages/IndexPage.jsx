@@ -1,5 +1,5 @@
 import '../App.css'
-import {useEffect, useState} from "react"
+import {useEffect} from "react"
 import {loadRemoteAssets} from "../manifest-reader.js"
 
 const viteReactHost = import.meta.env.VITE_REACT_HOST
