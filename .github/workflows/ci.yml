@@ -19,7 +19,7 @@ jobs:
       - name: Build each microfrontend
         run: |
           for directory in root-react react-site hotwire-side marketing; do
-            (cd "$directory" && npm ci && npm run build)
+            (cd "$GITHUB_WORKSPACE/$directory" && npm ci && npm run build)
           done
       - name: Smoke test production previews
         run: |
@@ -27,7 +27,7 @@ jobs:
           for mapping in root-react:4173 react-site:4100 hotwire-side:4200 marketing:4300; do
             directory="${mapping%:*}"
             port="${mapping##*:}"
-            (cd "$directory"
+            (cd "$GITHUB_WORKSPACE/$directory"
               npx vite preview --host 127.0.0.1 --port "$port" > "/tmp/$directory.log" 2>&1 &
               server_pid=$!
               trap 'kill "$server_pid" 2>/dev/null || true' EXIT
