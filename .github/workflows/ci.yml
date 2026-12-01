@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    name: CI
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+      - name: Build each microfrontend
+        run: |
+          for directory in root-react react-site hotwire-side marketing; do
+            (cd "$directory" && npm ci && npm run build)
+          done
+      - name: Smoke test production previews
+        run: |
+          set -euo pipefail
+          for mapping in root-react:4173 react-site:4100 hotwire-side:4200 marketing:4300; do
+            directory="${mapping%:*}"
+            port="${mapping##*:}"
+            (cd "$directory"
+              npx vite preview --host 127.0.0.1 --port "$port" > "/tmp/$directory.log" 2>&1 &
+              server_pid=$!
+              trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+              for attempt in {1..30}; do
+                if curl --fail --silent "http://127.0.0.1:$port/" -o /tmp/page.html; then
+                  grep -Eiq '<!doctype html|<html' /tmp/page.html
+                  exit 0
+                fi
+                sleep 1
+              done
+              cat "/tmp/$directory.log"
+              exit 1
+            )
+          done
