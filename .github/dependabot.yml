@@ -11,6 +11,12 @@ updates:
       day: monday
       time: "09:00"
       timezone: Asia/Tokyo
+    ignore:
+      # Current eslint plugins do not support ESLint 10 yet.
+      - dependency-name: eslint
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@eslint/js"
+        update-types: ["version-update:semver-major"]
     groups:
       npm:
         applies-to: version-updates
