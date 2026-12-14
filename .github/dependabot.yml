@@ -1,33 +1,21 @@
 version: 2
 updates:
   - package-ecosystem: npm
-    directory: /root-react
+    directories:
+      - /root-react
+      - /react-site
+      - /hotwire-side
+      - /marketing
     schedule:
       interval: weekly
       day: monday
       time: "09:00"
       timezone: Asia/Tokyo
-  - package-ecosystem: npm
-    directory: /react-site
-    schedule:
-      interval: weekly
-      day: monday
-      time: "09:00"
-      timezone: Asia/Tokyo
-  - package-ecosystem: npm
-    directory: /hotwire-side
-    schedule:
-      interval: weekly
-      day: monday
-      time: "09:00"
-      timezone: Asia/Tokyo
-  - package-ecosystem: npm
-    directory: /marketing
-    schedule:
-      interval: weekly
-      day: monday
-      time: "09:00"
-      timezone: Asia/Tokyo
+    groups:
+      npm:
+        applies-to: version-updates
+        patterns:
+          - "*"
   - package-ecosystem: github-actions
     directory: /
     schedule:
@@ -35,3 +23,8 @@ updates:
       day: monday
       time: "09:00"
       timezone: Asia/Tokyo
+    groups:
+      github-actions:
+        applies-to: version-updates
+        patterns:
+          - "*"
