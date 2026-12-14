@@ -7,6 +7,12 @@ updates:
       day: monday
       time: "09:00"
       timezone: Asia/Tokyo
+    ignore:
+      # Current eslint plugins do not support ESLint 10 yet.
+      - dependency-name: eslint
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@eslint/js"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: npm
     directory: /react-site
     schedule:
@@ -14,6 +20,11 @@ updates:
       day: monday
       time: "09:00"
       timezone: Asia/Tokyo
+    ignore:
+      - dependency-name: eslint
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@eslint/js"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: npm
     directory: /hotwire-side
     schedule:
@@ -28,6 +39,11 @@ updates:
       day: monday
       time: "09:00"
       timezone: Asia/Tokyo
+    ignore:
+      - dependency-name: eslint
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@eslint/js"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: github-actions
     directory: /
     schedule:
